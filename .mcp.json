@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "assetview-sdk": {
+      "command": "node",
+      "args": [
+        "node_modules/@assetview/sdk-mcp/dist/index.js"
+      ]
+    }
+  }
+}

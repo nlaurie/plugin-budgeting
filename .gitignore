@@ -1,0 +1,16 @@
+# standard
+node_modules
+*.log
+
+# project specific
+build
+lib
+dist
+artifacts
+copyData.json
+stats.html
+
+.DS_Store
+.idea/
+
+.env
