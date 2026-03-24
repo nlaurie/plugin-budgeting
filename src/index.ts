@@ -1,14 +1,15 @@
+import path from 'path';
 import type { PluginBootstrap } from '@assetview/sdk/contracts';
-import { fileURLToPath } from 'url';
-import { dirname, join } from 'path';
-import { BudgetingPlugin } from './plugin.js';
-import './autoload.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-const packageJsonPath = join(__dirname, '../package.json');
+import { getDirname } from './_common';
+import { MyPlugin } from './plugin';
 
-const plugin = new BudgetingPlugin({ packageJsonPath });
+// Make sure we import all auto discovered objects
+import './autoload';
+
+// Global Instance
+const packageJsonPath = path.join(getDirname(import.meta.url), '../package.json');
+const plugin = new MyPlugin({ packageJsonPath });
 
 export default {
   getInfo: () => plugin.toInfo(),

@@ -8,8 +8,8 @@ export default defineConfigForLib({}, [
       '@typescript-eslint/explicit-function-return-type': [
         'warn',
         {
-          allowExpressions: true,
-          allowTypedFunctionExpressions: true,
+          allowExpressions: true, // Allows arrow functions without return types
+          allowTypedFunctionExpressions: true, // Allows `const fn: () => number = () => 5;`
           allowHigherOrderFunctions: true,
         },
       ],

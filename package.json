@@ -8,6 +8,13 @@
   "type": "module",
   "sideEffects": true,
   "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "directories": {
+    "lib": "dist"
+  },
+  "files": [
+    "dist"
+  ],
   "assetview": {
     "id": "com.assetview.budgeting",
     "label": "Budgeting",
@@ -19,11 +26,11 @@
     "build:lib": "tsc --noEmit && vite build",
     "build:watch": "vite build --watch",
     "typecheck": "tsc --noEmit",
-    "build": "npm run build:lib && npm run build:vue",
-    "pack": "npm pack --pack-destination ./artifacts",
+    "build": "pnpm run build:lib && pnpm run build:vue",
+    "pack": "pnpm pack --pack-destination ./artifacts",
     "clean": "rimraf dist build artifacts node_modules package-lock.json && cd ux && rimraf dist node_modules package-lock.json",
-    "build:vue": "cd ux && npm run build",
-    "dev": "cd ux && npm run dev",
+    "build:vue": "cd ux && pnpm run build",
+    "dev": "cd ux && pnpm run dev",
     "lint": "eslint 'src/**/*'"
   },
   "dependencies": {
@@ -31,12 +38,16 @@
     "tslib": "^2.8.0"
   },
   "devDependencies": {
+    "@assetview/eslint-config": "^1.2.9",
     "@assetview/sdk-mcp": "^1.2.9",
     "@assetview/vite-config": "^1.2.9",
     "@types/node": "^24.0.0",
+    "deepmerge-ts": "^7.1.5",
     "rimraf": "^6.0.0",
+    "rollup-plugin-visualizer": "^7.0.1",
     "typescript": "^5.9.0",
     "vite": "^7.0.0",
-    "@assetview/eslint-config": "^1.2.9"
+    "vite-tsconfig-paths": "^6.1.1",
+    "vitest": "^4.1.1"
   }
 }

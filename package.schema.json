@@ -1,0 +1,117 @@
+{
+  "description": "Package.json schema for AssetView plugins with the assetview field",
+  "type": "object",
+  "additionalProperties": {},
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "author": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "email": {
+              "type": "string"
+            },
+            "url": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "homepage": {
+      "type": "string"
+    },
+    "license": {
+      "type": "string"
+    },
+    "keywords": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "assetview": {
+      "description": "AssetView plugin metadata\n\nDefine plugin-specific metadata here. Standard npm fields (description, author, homepage)\nwill be used as fallbacks if not specified in this object.",
+      "$ref": "#/definitions/PluginPackageMetadata"
+    },
+    "$schema": {
+      "type": "string",
+      "description": "JSON Schema reference (for IDE validation)"
+    }
+  },
+  "required": ["name", "version"],
+  "definitions": {
+    "PluginPackageMetadata": {
+      "description": "Metadata for an AssetView plugin declared in package.json\n\nThis interface defines the structure of the `assetview` field in package.json.\nAll fields are optional and will fall back to standard npm package.json fields\n(description, author, homepage, etc.) if not provided.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "Unique plugin identifier\n\nMust match the PluginUUID in plugin.ctx.ts. Uses reverse domain notation.",
+          "type": "string"
+        },
+        "label": {
+          "description": "Display name for the plugin (overrides package description)\n\nShort, human-readable name shown in the UI.\nFalls back to package.json `description` if not provided.",
+          "type": "string"
+        },
+        "description": {
+          "description": "Detailed description of the plugin\n\nFalls back to package.json `description` if not provided.",
+          "type": "string"
+        },
+        "icon": {
+          "description": "Icon identifier for the plugin\n\nTypically a Material Design Icon identifier (e.g., \"mdi:chart-line\")\nor a URL to a custom icon image.",
+          "type": "string"
+        },
+        "image": {
+          "description": "Banner/card image for the plugin\n\nURL to a larger image used in plugin listings, registry cards, etc.",
+          "type": "string"
+        },
+        "author": {
+          "description": "Plugin author name\n\nFalls back to package.json `author` field if not provided.",
+          "type": "string"
+        },
+        "homepage": {
+          "description": "Plugin homepage URL\n\nFalls back to package.json `homepage` field if not provided.",
+          "type": "string"
+        },
+        "registryType": {
+          "description": "Plugin registry type\n\nDetermines where the plugin appears in the registry and whether it's\nautomatically installed for new portfolios.",
+          "enum": ["core", "private", "public"],
+          "type": "string"
+        },
+        "type": {
+          "description": "Plugin type\n\nDetermines the plugin's functionality scope.",
+          "enum": ["collection", "extension"],
+          "type": "string"
+        },
+        "group": {
+          "description": "Optional grouping identifier\n\nUsed to group related plugins together in the UI.",
+          "type": "string"
+        },
+        "private": {
+          "description": "Whether the plugin is private\n\nPrivate plugins are not shown in public registry listings.",
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://assetview.com/schemas/package.schema.json",
+  "title": "AssetView Plugin Package"
+}

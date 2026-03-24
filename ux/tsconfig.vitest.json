@@ -1,0 +1,25 @@
+{
+  // "extends": "./tsconfig.app.json", // or "./tsconfig.app.json" if needed
+  "compilerOptions": {
+    "composite": true,
+    "noEmit": true,
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.vitest.tsbuildinfo",
+    "skipLibCheck": true,
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "types": ["vitest/globals", "node"]
+  },
+  "include": [
+    "env.d.ts", // your global type declarations
+    "__tests__/**/*", // co-located test files
+    "src/**/*.test.ts",
+    "src/**/*.test.tsx",
+    "src/**/*.spec.ts",
+    "src/**/*.spec.tsx"
+  ],
+  "exclude": [
+    "dist",
+    "node_modules",
+    "src/**/*.d.ts" // avoid accidental re-checking of .d.ts files
+  ]
+}

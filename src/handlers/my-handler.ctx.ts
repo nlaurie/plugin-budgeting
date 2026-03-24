@@ -18,8 +18,22 @@ export const BudgetingHandlerInfo: c.AssetHandlerInfo<void, InstanceConfig> = {
   type: c.AssetHandlerType.AssetHandler,
   id: 'my-handler',
   label: 'Budgeting',
-  configurationInfo: {
-    default: { data: {} },
+  assetType: c.AssetType.Alternative,
+
+  supportsHostCall: [],
+  supportsHostEvent: [],
+
+  account: {},
+  quantity: {
+    calculation: c.AssetHandlerQuantityCalculation.Ledger,
+  },
+  valuation: {
+    frequency: c.AssetHandlerGetMarketValueFrequency.OnDemand,
+    unitDecimals: { min: 2, max: 2 },
+  },
+
+  instanceConfigurationInfo: {
+    default: { data: {} as InstanceConfig },
     uxInfo: {
       editor: {
         type: c.ConfigurationUxEditor.SchemaForm,
@@ -29,7 +43,11 @@ export const BudgetingHandlerInfo: c.AssetHandlerInfo<void, InstanceConfig> = {
   },
   uxInfo: {
     supports: [
-      { id: 'my-handler-details', scope: 'local' },
+      {
+        type: c.AssetUxElementType.DetailSlot,
+        slot: 'dashboard-top',
+        component: { id: 'my-handler-details', scope: 'local' },
+      },
     ],
   },
 };

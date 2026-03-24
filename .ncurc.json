@@ -1,0 +1,3 @@
+{
+  "reject": ["pnpm", "del"]
+}
